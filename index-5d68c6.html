@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTO in the agent era: reading list</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --text:#e7e9ee; --dim:#9aa1ad; --accent:#7cc4ff; --must:#ffcf5c; --done:#5fd38d; --line:#262a33; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f7f9; --card:#fff; --text:#1b1e24; --dim:#5c6370; --accent:#1769c2; --must:#b07800; --done:#1f8f4c; --line:#e2e5ea; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--dim); font-size:14px; }
+  .bar { height:8px; background:var(--line); border-radius:4px; margin-top:8px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--done); width:0; transition:width .3s; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:14px; }
+  .controls button { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  .controls button.on { border-color:var(--accent); color:var(--accent); }
+  main { max-width:860px; margin:0 auto; padding:8px 16px 60px; }
+  nav { margin:12px 0; font-size:14px; }
+  nav a { color:var(--accent); margin-right:10px; white-space:nowrap; }
+  section { margin-top:28px; }
+  h2 { font-size:18px; margin:0 0 4px; }
+  .why { color:var(--dim); font-size:14px; margin:0 0 10px; }
+  .item { display:flex; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; }
+  .item input { margin-top:5px; width:18px; height:18px; flex:none; accent-color:var(--done); }
+  .item.done { opacity:.55; }
+  .item a { color:var(--accent); font-weight:600; text-decoration:none; }
+  .item a:hover { text-decoration:underline; }
+  .meta { color:var(--dim); font-size:13px; }
+  .note { font-size:14px; margin-top:2px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; vertical-align:middle; }
+  .must { background:var(--must); color:#000; }
+  .tool { background:var(--accent); color:#000; }
+  .grain { background:var(--line); color:var(--dim); }
+  .hide-done .item.done { display:none; }
+  .only-must .item:not(.is-must) { display:none; }
+  .qs li { margin:6px 0; }
+  .box { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--must); border-radius:8px; padding:10px 14px; }
+  footer { color:var(--dim); font-size:13px; margin-top:40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CTO in the agent era: your reading list</h1>
+  <div class="sub">Prep for the founder school CTO conversations. Built 1 Dec 2026. Tick items as you go; progress saves in this browser.</div>
+  <div class="bar"><div id="prog"></div></div>
+  <div class="controls">
+    <span id="count" class="sub"></span>
+    <button id="bMust">Must-reads only</button>
+    <button id="bHide">Hide done</button>
+  </div>
+</header>
+<main>
+<nav>
+  <a href="#path">Fast path</a><a href="#role">The CTO role</a><a href="#manage">Managing agents</a><a href="#practice">Practitioner workflows</a><a href="#tools">Software</a><a href="#discipline">Quality &amp; security</a><a href="#data">Data</a><a href="#edu">Edu games</a><a href="#people">People on X</a><a href="#prep">Interview prep</a>
+</nav>
+
+<section id="path">
+  <h2>Fast path (about 3 hours)</h2>
+  <p class="why">If you only get through one evening, do these in order. They give you the vocabulary and the strongest opinions in the field right now.</p>
+  <div class="box">
+  1. Karpathy on "agentic engineering" (the term everyone now uses) &rarr;
+  2. Simon Willison, Agentic Engineering Patterns &rarr;
+  3. Will Larson, Revised rules of engineering leadership &rarr;
+  4. Charity Majors, AI demands more discipline &rarr;
+  5. Addy Osmani, Your coding agents need a manager &rarr;
+  6. StrongDM Software Factory (the extreme end) &rarr;
+  7. Ethan Mollick, Management as AI superpower.
+  All are tagged <span class="tag must">MUST</span> below.
+  </div>
+</section>
+
+<section id="role">
+  <h2>1. What the CTO job becomes</h2>
+  <p class="why">The big shift: code is cheap, so the CTO's job moves to deciding what gets built, setting the system that agents and people work inside, and owning quality, cost and trust.</p>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://lethain.com/revised-rules-of-engineering-leadership/" target="_blank">Revised rules of engineering leadership</a><span class="tag must">MUST</span>
+    <div class="meta">Will Larson (CTO, Imprint) · Jun 2026 · 20 min</div>
+    <div class="note">The bottlenecks moved; the fundamentals didn't. The best single essay on leading an eng org now. Gergely's companion write-up: <a href="https://newsletter.pragmaticengineer.com/p/the-revised-rules-of-engineering" target="_blank">Pragmatic Engineer</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://feeds.simonwillison.net/2026/Jan/2/will-larson/" target="_blank">Facilitating AI adoption at Imprint</a>
+    <div class="meta">Will Larson via Simon Willison · Jan 2026 · 10 min</div>
+    <div class="note">How a real CTO rolled agents out across a company. Then skim <a href="https://www.lethain.com/feeds/" target="_blank">lethain.com</a> for his internal-agents series and "software factory" experiment (Sep 2026).</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://slyapustin.com/blog/when-everyone-has-a-dev-team.html" target="_blank">When everyone has a dev team: the CTO role in the age of AI agents</a>
+    <div class="meta">Sergey Lyapustin · 2026 · 10 min</div>
+    <div class="note">The CTO <i>function</i> got easier for small teams; the CTO <i>role</i> got harder. Good framing for a small startup.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://highimpactengineering.substack.com/p/do-ai-agents-make-the-ctos-job-easier" target="_blank">Do AI agents make the CTO's job easier or harder?</a>
+    <div class="meta">Etienne de Bruin, High Impact Engineering · Nov 2026 · 10 min</div>
+    <div class="note">The freshest debate in the list. Read the comments, the counterargument is good.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://thenextweb.com/news/atlassian-is-cutting-1600-jobs-and-replacing-its-cto" target="_blank">Atlassian splits its CTO into two AI-era CTOs</a>
+    <div class="meta">The Next Web · Mar 2026 · 5 min</div>
+    <div class="note">One "CTO Teamwork" (AI product) and one "CTO Enterprise and Chief Trust Officer". A real-world signal that product velocity and trust are now separate jobs.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://www.ibm.com/think/insights/future-ctos-orchestrating-humans-platforms-ai-agents" target="_blank">How future CTOs orchestrate humans, platforms and AI agents</a><span class="tag grain">enterprise view</span>
+    <div class="meta">IBM Think · 2026 · 10 min</div>
+    <div class="note">Big-company framing ("systems of intelligence"). Skim it so you can speak that language with investors.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://www.ai.engineer/talks/CS5Cmz5FssI-software-engineering-ai" target="_blank">Software engineering with AI (talk)</a>
+    <div class="meta">Gergely Orosz with swyx, AI Engineer Europe · 2026 · 30 min video</div>
+    <div class="note">Startups measure what got built and what it cost; big companies reward token counts. Testing and ops fold into engineering.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://newsletter.pragmaticengineer.com/p/the-future-of-software-engineering-with-ai" target="_blank">The future of software engineering with AI</a>
+    <div class="meta">Gergely Orosz · 2026 · 20 min (partly paywalled)</div>
+    <div class="note">Predictions from the Pragmatic Summit, incl. Atlassian teams where engineers write almost zero lines of code.</div></div></div>
+</section>
+
+<section id="manage">
+  <h2>2. Running a team where agents write the code</h2>
+  <p class="why">How leaders actually manage humans plus agents: who owns what, how work is split, what review looks like.</p>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://addyosmani.com/blog/coding-agents-manager/" target="_blank">Your AI coding agents need a manager</a><span class="tag must">MUST</span>
+    <div class="meta">Addy Osmani (Google) · Jan 2026 · 12 min</div>
+    <div class="note">One agent owns one PR, split work so agents don't touch the same files, humans build shared interfaces first, standing rules in AGENTS.md.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://addyosmani.com/blog/code-agent-orchestra/" target="_blank">The Code Agent Orchestra: what makes multi-agent coding work</a>
+    <div class="meta">Addy Osmani · 2026 · 15 min</div></div></div>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://www.oneusefulthing.org/p/management-as-ai-superpower" target="_blank">Management as AI superpower</a><span class="tag must">MUST</span>
+    <div class="meta">Ethan Mollick (Wharton) · Jan 2026 · 15 min</div>
+    <div class="note">The core skill is managerial: briefing, judging output, knowing when to delegate and when an agent should come back to a human. Follow-up: <a href="https://www.oneusefulthing.org/p/the-dot-and-the-swarm" target="_blank">The Dot and the Swarm</a> (can agents organise themselves?).</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://cdn.openai.com/business-guides-and-resources/building-an-ai-native-engineering-team.pdf" target="_blank">Building an AI-native engineering team (PDF)</a>
+    <div class="meta">OpenAI · 2026 · 25 min</div>
+    <div class="note">Delegate / review / own, mapped across the whole development lifecycle. A good structure to quote.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://nicktalwar.substack.com/p/when-engineers-manage-agents-and" target="_blank">When engineers manage agents: redesigning roles</a>
+    <div class="meta">Nick Talwar · 2026 · 10 min</div>
+    <div class="note">The line between engineer and engineering manager is blurring. What changes in roles and career ladders.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://devops.com/i-dont-just-manage-engineers-anymore-i-manage-agents-like-a-team" target="_blank">I don't just manage engineers anymore. I manage agents like a team</a>
+    <div class="meta">DevOps.com · Nov 2026 · 8 min</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://leaddev.com/ai/ai-adoption-has-to-be-driven-from-the-top" target="_blank">AI adoption has to be driven from the top</a>
+    <div class="meta">LeadDev, with Charity Majors · Mar 2026 · 8 min</div>
+    <div class="note">"Managers have to be able to read pull requests and follow the plot." When building is fast, decision-making becomes the bottleneck.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://hoolahoop.io/articles/cto-coaching/ai-native-team-topology/" target="_blank">The AI-native team (topology)</a><span class="tag grain">consultancy</span>
+    <div class="meta">Hoolahoop · 2026 · 8 min</div>
+    <div class="note">Small senior pods plus agents; new roles like AI reliability engineer. Treat their statistics with caution.</div></div></div>
+</section>
+
+<section id="practice">
+  <h2>3. How the best practitioners actually work</h2>
+  <p class="why">First-hand accounts from people shipping with agents daily. These give you concrete stories to tell.</p>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://the-decoder.com/andrej-karpathy-says-programming-is-unrecognizable-now-that-ai-agents-actually-work/" target="_blank">Karpathy: programming is unrecognizable now that agents work</a><span class="tag must">MUST</span>
+    <div class="meta">The Decoder, on Karpathy's posts and No Priors interview · Jan to Mar 2026 · 8 min</div>
+    <div class="note">80% hand coding to 80% agents in two months; coined "agentic engineering" to replace "vibe coding". Also: <a href="https://thenewstack.io/vibe-coding-is-passe-karpathy-has-a-new-name-for-the-future-of-software/" target="_blank">The New Stack on the new term</a>.</div></div></div>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://simonwillison.net/guides/agentic-engineering-patterns/" target="_blank">Agentic Engineering Patterns (living guide)</a><span class="tag must">MUST</span>
+    <div class="meta">Simon Willison · started Feb 2026, still growing · 1 hr+</div>
+    <div class="note">Start with <a href="https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap" target="_blank">"Writing code is cheap now"</a>. The most practical body of work out there.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank">My AI adoption journey</a>
+    <div class="meta">Mitchell Hashimoto (HashiCorp, Ghostty) · Feb 2026 · 15 min</div>
+    <div class="note">Skeptic to always-on agent. Coins "harness engineering": fix the system so the agent never repeats a mistake.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://www.infoq.com/news/2026/01/claude-code-creator-workflow" target="_blank">How Claude Code's creator works (Boris Cherny)</a>
+    <div class="meta">InfoQ · Jan 2026 · 6 min</div>
+    <div class="note">~5 terminal sessions, each in its own git worktree, plus web sessions; plan first; throws away 10-20% of runs. Longer: <a href="https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny" target="_blank">Pragmatic Engineer podcast</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy" target="_blank">Context engineering with Dex Horthy</a>
+    <div class="meta">Pragmatic Engineer · 2026 · podcast</div>
+    <div class="note">Research, Plan, Implement (now QRSPI). Also his <a href="https://github.com/humanlayer/12-factor-agents" target="_blank">12-Factor Agents</a>. HumanLayer was acquired by Factory on 4 Nov 2026.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://ghuntley.com/ralph/" target="_blank">Ralph: the dumb loop that ships</a>
+    <div class="meta">Geoffrey Huntley · 2025, huge in 2026 · 10 min</div>
+    <div class="note">Run an agent in a loop against tests until it passes. Context: <a href="https://www.theregister.com/2026/01/27/ralph_wiggum_claude_loops/" target="_blank">The Register</a> and Gergely's <a href="https://newsletter.pragmaticengineer.com/p/what-is-loop-engineering" target="_blank">What is loop engineering</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/" target="_blank">My LLM codegen workflow atm</a><span class="tag grain">classic</span>
+    <div class="meta">Harper Reed · Feb 2025 · 12 min</div>
+    <div class="note">Spec, then plan, then execute. Older but the foundation of most spec-first workflows.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes" target="_blank">Augmented coding: beyond the vibes</a>
+    <div class="meta">Kent Beck · 2025, ongoing "Genie" series in 2026 · 10 min</div>
+    <div class="note">Care about the code, tests and design even when the genie writes it. "Don't eat the seed corn."</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://anthropic.com/engineering/building-c-compiler" target="_blank">Building a C compiler with a team of parallel Claudes</a>
+    <div class="meta">Anthropic Engineering (Nicholas Carlini) · Feb 2026 · 15 min</div>
+    <div class="note">~2,000 sessions, ~$20k, a compiler that builds Linux. Honest about what broke: 16 agents all grabbing the same bug until they had a reference oracle.</div></div></div>
+</section>
+
+<section id="tools">
+  <h2>4. Software and approaches for running agent fleets</h2>
+  <p class="why">The landscape changes monthly. Know the categories and two or three names in each, plus the common principle: isolate each agent (worktree, container or machine), one task per agent, humans review outcomes.</p>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://factory.strongdm.ai/" target="_blank">StrongDM Software Factory</a><span class="tag must">MUST</span>
+    <div class="meta">StrongDM (CTO Justin McCarthy) · Feb 2026 · 20 min</div>
+    <div class="note">The extreme end: no human writes or reviews code. Specs plus hidden scenario tests plus "digital twins" of Okta, Slack etc. "$1,000 of tokens per engineer per day." Read with <a href="https://simonwillison.net/2026/Feb/7/software-factory" target="_blank">Simon's take</a> and the skeptic piece <a href="https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/" target="_blank">"Built by agents, tested by agents, trusted by whom?"</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://maggieappleton.com/gastown" target="_blank">Gas Town (Steve Yegge's 20-30 agent orchestrator)</a><span class="tag tool">TOOL</span>
+    <div class="meta">Maggie Appleton's critique · 2026 · 15 min</div>
+    <div class="note">Mayor, Overseer, Refinery; state lives in git via <a href="https://github.com/steveyegge/beads" target="_blank">Beads</a>. Chaotic but full of future patterns. Later: hosted by Kilo, and "Gas City" (Apr 2026). Podcast: <a href="https://softwareengineeringdaily.com/2026/02/12/gas-town-beads-and-the-rise-of-agentic-development-with-steve-yegge/" target="_blank">SE Daily with Yegge</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://code.claude.com/docs/en/agent-teams" target="_blank">Claude Code agent teams</a><span class="tag tool">TOOL</span>
+    <div class="meta">Anthropic docs · 2026 · 10 min</div>
+    <div class="note">Built-in multi-agent mode (experimental). Field report: <a href="https://addyosmani.com/blog/claude-code-agent-teams/" target="_blank">Addy Osmani, Claude Code swarms</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://www.firecrawl.dev/blog/codex-multi-agent-orchestration" target="_blank">Multi-agent orchestration with Codex</a><span class="tag tool">TOOL</span>
+    <div class="meta">Firecrawl · 2026 · 10 min</div>
+    <div class="note">OpenAI's side: custom agents in TOML, parallel threads, issue-in PR-out cloud tasks.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://agentpedia.codes/blog/best-parallel-coding-agent-orchestrators-2026" target="_blank">Best tools for running multiple coding agents in parallel (2026)</a><span class="tag tool">TOOL</span>
+    <div class="meta">Agentpedia · 2026 · 10 min</div>
+    <div class="note">Conductor (Mac app, worktree per agent, diff review), Claude Squad (tmux TUI), cmux, Vibe Kanban (board), Emdash (pulls from Linear/Jira). Full catalogue: <a href="https://github.com/andyrewlee/awesome-agent-orchestrators" target="_blank">awesome-agent-orchestrators</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://techsy.io/en/blog/background-coding-agents-compared" target="_blank">Background coding agents compared</a><span class="tag tool">TOOL</span>
+    <div class="meta">Techsy · 2026 · 10 min</div>
+    <div class="note">Cloud agents you assign tickets to: Cursor cloud agents, OpenAI Codex cloud, Devin, Factory Droids. Pick on your team's review capacity, not autonomy claims.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank">Effective harnesses for long-running agents</a>
+    <div class="meta">Anthropic Engineering · Nov 2025 · 12 min</div>
+    <div class="note">Progress file plus git history so a fresh agent can pick up where the last one stopped. Same idea as your own hub's handoff notes.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank">Building effective agents</a><span class="tag grain">classic</span>
+    <div class="meta">Anthropic · Dec 2024 · 15 min</div>
+    <div class="note">Workflows vs agents, orchestrator-worker patterns. Still the shared vocabulary.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://agents.md" target="_blank">AGENTS.md</a><span class="tag tool">STANDARD</span>
+    <div class="meta">Open standard · 5 min</div>
+    <div class="note">The repo file that holds standing rules for every agent. Expect to be asked how you'd keep agent rules consistent across a team.</div></div></div>
+</section>
+
+<section id="discipline">
+  <h2>5. Quality, cost and security</h2>
+  <p class="why">The part founders worry about and where a CTO earns trust.</p>
+  <div class="item is-must"><input type="checkbox"><div><a href="https://www.oreilly.com/radar/ai-demands-more-engineering-discipline-not-less/" target="_blank">AI demands more engineering discipline, not less</a><span class="tag must">MUST</span>
+    <div class="meta">Charity Majors (CTO, Honeycomb) · 2026 · 10 min</div>
+    <div class="note">Cheap code means testing, validation and observability matter more. The center of gravity moves to production.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://addyosmani.com/blog/the-80-problem-in-agentic-coding/" target="_blank">The 80% problem in agentic coding</a>
+    <div class="meta">Addy Osmani · 2026 · 10 min</div>
+    <div class="note">Agents get you 80% fast; the last 20% is where teams lose the gains.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank">The lethal trifecta for AI agents</a>
+    <div class="meta">Simon Willison · Jun 2025 · 10 min</div>
+    <div class="note">Private data + untrusted input + a way to send data out = leak. The one security idea every CTO must be able to explain. Also <a href="https://martinfowler.com/articles/agentic-ai-security.html" target="_blank">Agentic AI and security (martinfowler.com)</a>.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank">Evals FAQ</a>
+    <div class="meta">Hamel Husain &amp; Shreya Shankar · 2025 · 30 min</div>
+    <div class="note">How to measure whether an AI feature (like an AI tutor in a game) is actually good. Directly relevant to an edu product.</div></div></div>
+</section>
+
+<section id="data">
+  <h2>6. Data and research (for when someone says "but does it work?")</h2>
+  <div class="item"><input type="checkbox"><div><a href="https://dora.dev/dora-report-2025/" target="_blank">DORA 2025: State of AI-assisted software development</a>
+    <div class="meta">Google DORA · Sep 2025 · skim 20 min</div>
+    <div class="note">~5,000 respondents. AI is an amplifier: makes good orgs better and messy orgs messier. Throughput up, stability still hurt.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank">METR: AI made experienced devs 19% slower (early 2025)</a>
+    <div class="meta">METR · Jul 2025 · 10 min</div>
+    <div class="note">The famous counterpoint. Know it, and know why the picture changed after the Dec 2025 model jump.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://arxiv.org/pdf/2610.23708" target="_blank">"To boldly go": what has AI let developers unlock?</a>
+    <div class="meta">arXiv · Oct 2026 · skim</div>
+    <div class="note">Developer jobs shift to directing agents and deciding when work is done.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://arxiv.org/pdf/2604.10290" target="_blank">AI organizations are more effective but less aligned than individual agents</a>
+    <div class="meta">arXiv · Apr 2026 · skim</div></div></div>
+</section>
+
+<section id="edu">
+  <h2>7. The educational games angle</h2>
+  <p class="why">Thin evidence so far, which is itself a talking point: adaptive AI is the direction, proof of long-term learning gains is still missing.</p>
+  <div class="item"><input type="checkbox"><div><a href="https://www.filamentgames.com/blog/ai-tutors-in-educational-games" target="_blank">AI tutors in educational games</a>
+    <div class="meta">Filament Games · 2026 · 8 min</div>
+    <div class="note">An established edu-games studio on where AI tutors fit (complement teachers, not replace them).</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://raise.mit.edu/our-work/ai-supported-game-based-learning/" target="_blank">MIT RAISE: AI-supported game-based learning</a>
+    <div class="meta">MIT · ongoing</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://arxiv.org/html/2605.21962" target="_blank">AI-enabled serious games: what we know about learning outcomes</a>
+    <div class="meta">arXiv preprint · May 2026 · skim</div>
+    <div class="note">Warns adaptive games can remove the "productive struggle" kids need. Good nuance to bring up.</div></div></div>
+</section>
+
+<section id="people">
+  <h2>8. People to follow on X</h2>
+  <p class="why">Follow these and you'll see most of what matters within a day of it happening.</p>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/karpathy" target="_blank">@karpathy</a> Andrej Karpathy<div class="note">Named "vibe coding" and "agentic engineering". Posts the shifts first.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/simonw" target="_blank">@simonw</a> Simon Willison<div class="note">Daily, careful, practical. Best single follow.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/lethain" target="_blank">@lethain</a> Will Larson<div class="note">The working CTO's view on AI adoption and org design.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/mipsytipsy" target="_blank">@mipsytipsy</a> Charity Majors<div class="note">CTO, Honeycomb. Sharp on management, production, juniors.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/GergelyOrosz" target="_blank">@GergelyOrosz</a> Gergely Orosz<div class="note">The Pragmatic Engineer: what's actually happening inside companies.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/addyosmani" target="_blank">@addyosmani</a> Addy Osmani<div class="note">Clear essays on managing agents and multi-agent setups.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/Steve_Yegge" target="_blank">@Steve_Yegge</a> Steve Yegge<div class="note">Gas Town, Beads, co-author of "Vibe Coding". The wild frontier.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/mitchellh" target="_blank">@mitchellh</a> Mitchell Hashimoto<div class="note">Founder-engineer, honest about what works.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/bcherny" target="_blank">@bcherny</a> Boris Cherny<div class="note">Created Claude Code; shares the team's workflow.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/dexhorthy" target="_blank">@dexhorthy</a> Dex Horthy<div class="note">Context engineering, 12-factor agents.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/GeoffreyHuntley" target="_blank">@GeoffreyHuntley</a> Geoffrey Huntley<div class="note">Ralph loops, autonomous coding economics.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/emollick" target="_blank">@emollick</a> Ethan Mollick<div class="note">Management and organisations with AI; Wharton research.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/swyx" target="_blank">@swyx</a> swyx<div class="note">Latent Space and AI Engineer conferences; the "AI engineer" scene.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/KentBeck" target="_blank">@KentBeck</a> Kent Beck<div class="note">TDD and design discipline applied to agents.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/HamelHusain" target="_blank">@HamelHusain</a> Hamel Husain<div class="note">Evals: proving AI features work.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/thorstenball" target="_blank">@thorstenball</a> Thorsten Ball<div class="note">Builds Amp; "How to build an agent" is the clearest explainer of what an agent is.</div></div></div>
+  <div class="item"><input type="checkbox"><div><a href="https://x.com/mitsuhiko" target="_blank">@mitsuhiko</a> Armin Ronacher<div class="note">Flask creator; candid posts on agentic coding in a real startup.</div></div></div>
+</section>
+
+<section id="prep">
+  <h2>9. Questions to be ready for</h2>
+  <p class="why">What a founder is likely to probe when asking "what should the CTO be?". Draft your answer to each as you read.</p>
+  <ol class="qs">
+    <li>If agents write most of the code, what does the CTO personally own? (Hint: what to build, the system agents work in, quality bar, cost, trust.)</li>
+    <li>How big should the human team be in year one, and who do you hire first? Do you still hire juniors, and how do they learn?</li>
+    <li>How do you stop agent output from becoming unmaintainable? (Tests, specs, review policy, AGENTS.md, "harness engineering".)</li>
+    <li>What's your token and tooling budget per engineer, and how do you know it pays off?</li>
+    <li>How do you keep kids' data safe when agents and AI tutors touch it? (Lethal trifecta, COPPA/FERPA-style constraints.)</li>
+    <li>How do you measure whether an AI-driven learning game actually teaches? (Evals, learning outcomes, not just engagement.)</li>
+    <li>Build vs buy: which agent platforms would you use, and how do you avoid lock-in when the tools change every quarter?</li>
+  </ol>
+  <div class="box"><b>Your own edge:</b> you already run a multi-machine agent fleet (Claude and Codex workers, a shared board, review queue, resource gate, handoff notes, standing rules). That is exactly the "orchestration layer" these articles describe. Turn it into a 2-minute story with one concrete win and one failure you fixed.</div>
+</section>
+
+<footer>Links gathered from live searches on 1 Dec 2026. Vendor and listicle pieces are tagged; prefer the named authors' own posts. Some Pragmatic Engineer and Kent Beck posts are partly paywalled.</footer>
+</main>
+<script>
+(function(){
+  var KEY='cto-reading-list-v1';
+  var state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  var items=[].slice.call(document.querySelectorAll('.item'));
+  items.forEach(function(it,i){
+    var a=it.querySelector('a'); var id=a?a.getAttribute('href'):String(i);
+    var cb=it.querySelector('input');
+    cb.checked=!!state[id]; it.classList.toggle('done',cb.checked);
+    cb.addEventListener('change',function(){ state[id]=cb.checked; it.classList.toggle('done',cb.checked); localStorage.setItem(KEY,JSON.stringify(state)); upd(); });
+  });
+  function upd(){ var d=items.filter(function(it){return it.querySelector('input').checked;}).length;
+    document.getElementById('prog').style.width=(100*d/items.length)+'%';
+    document.getElementById('count').textContent=d+' of '+items.length+' done'; }
+  function tog(btn,cls){ btn.addEventListener('click',function(){ document.body.classList.toggle(cls); btn.classList.toggle('on'); }); }
+  tog(document.getElementById('bMust'),'only-must'); tog(document.getElementById('bHide'),'hide-done');
+  upd();
+})();
+</script>
+</body>
+</html>
