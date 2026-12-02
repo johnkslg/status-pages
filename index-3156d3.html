@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamForge affiliate streamer program: existing platforms</title>
+<style>
+  body { margin: 0; background: #140F24; color: #eee; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 22px 0 6px; color: #b9a8ff; }
+  .asof { color: #aaa; font-size: 13px; }
+  ul, ol { margin: 4px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .box { background: rgba(255,255,255,.05); border: 1px solid #392e4e; border-radius: 10px; padding: 10px 14px; margin-top: 8px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 12.5px; width: 100%; table-layout: fixed; }
+  th { text-align: left; padding: 4px 8px; border-bottom: 1px solid #392e4e; color: #b9a8ff; font-weight: 600; }
+  td { padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  tr:hover td { background: rgba(255,255,255,.05); }
+  .y { color: #7fd6a0; } .n { color: #ff9a8a; } .m { color: #f3d27a; }
+  small { color: #aaa; }
+</style>
+</head>
+<body><main>
+<h1>Affiliate streamer program: existing platforms</h1>
+<div class="asof">Researched 2 Dec 2026 (task #13275, round 2). Hover a cell for the detail.</div>
+
+<h2>The short answer</h2>
+<ul>
+  <li><b>Use Xsolla Partner Network.</b> It is the only platform I found that pays streamers per sale for a game that sells through Steam, the App Store and Google Play.</li>
+  <li>The others either need every purchase to go through their own web checkout (Tebex, Nexus, the Stripe-only tools), sell games we don't sell (Humble), or pay for views and keys rather than sales (Lurkit, Keymailer, creators.gg).</li>
+  <li>Steam itself has no affiliate program. It only offers UTM link tracking.</li>
+</ul>
+
+<h2>Platforms compared</h2>
+<div class="scroll">
+<table data-table-id="df-affiliate-platforms">
+<thead><tr><th style="width:150px">Platform</th><th style="width:110px">Pays per sale</th><th style="width:150px">Works with our stores</th><th style="width:170px">Cost to us</th><th style="width:130px">Payouts and tax</th><th style="width:70px">Fit</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Xsolla Partner Network</td><td class="y">Yes</td><td class="y" title="Creator tag mode: the game keeps its own checkout and sends Xsolla its tagged purchases once a day through the Create transactions API, and cancels refunded ones. Fully automatic only for Xsolla checkout, so confirm with Xsolla that Steam, Apple and Google purchases are allowed.">Yes, via API</td><td class="m" title="2021 Keymailer article: 'Xsolla's flat 5% fee'. No current price published; the 2026 pages say nothing about fees.">5% fee + our share (2021)</td><td class="y" title="'Xsolla handles payments, payouts, taxes, and compliance' (Aug 2026 press release).">Xsolla does it</td><td data-sort="1" class="y">Best</td><td title="137,000+ creators can browse and apply to campaigns; we set the revenue share; creators get their own account and stats. Keymailer, which we already use, is its key partner.">Marketplace of 137k creators, their own stats page, uses the codes we already have</td></tr>
+<tr><td>Tebex</td><td class="y">Yes</td><td class="n" title="Creator codes need an active Tebex basket: only purchases through a Tebex webstore count.">Tebex webstore only</td><td title="5% platform fee plus 1% on creator-code sales.">5% + 1%</td><td class="y" title="Paid to the creator's Tebex Wallet; settles after 30 working days.">Tebex does it</td><td data-sort="3" class="m">Later</td><td title="Only if we open a web shop for credits. No creator marketplace.">Needs a new web shop; no creator marketplace</td></tr>
+<tr><td>Nexus.gg</td><td class="y">Yes</td><td class="m" title="Built around creator storefronts; publisher contracts.">Mostly its storefronts</td><td title="Old beta figures: a cut of 7% to 15% of gross, set per game. No public price; sales call.">7-15% (old), by quote</td><td class="y">Nexus does it</td><td data-sort="4" class="n">No</td><td title="Aimed at live-service publishers such as Capcom and Hi-Rez.">Enterprise, publisher contracts</td></tr>
+<tr><td>Gamesight</td><td class="m">Quests on installs/buys</td><td class="m">Via its tracking</td><td>By quote</td><td class="m">Managed</td><td data-sort="4" class="n">No</td><td title="Fully managed programs with a dedicated manager; clients include Capcom, Plaion, Arc System Works.">Managed service for big publishers</td></tr>
+<tr><td>Tolt / Rewardful / FirstPromoter</td><td class="y">Yes</td><td class="n" title="Hook into Stripe or Paddle only.">Stripe (web) only</td><td title="Rewardful from $49/mo, FirstPromoter $49-149/mo, Tolt from $99/mo + 2% payouts.">$49-149/mo</td><td class="m" title="Tolt and FirstPromoter's top plan pay affiliates; Rewardful doesn't.">Some plans</td><td data-sort="5" class="n">No</td><td title="SaaS tools. They'd miss Steam, App Store and Google Play purchases. You already chose manual over Tolt on 20 Nov.">Miss most of our purchases</td></tr>
+<tr><td>Humble Partner</td><td class="y">5% to creator</td><td class="n">Humble Store only</td><td>Humble's cut</td><td class="y">Humble does it</td><td data-sort="5" class="n">No</td><td title="Creators earn on games sold on Humble. DreamForge is free, so there is nothing to sell there.">DreamForge is free; nothing to sell there</td></tr>
+<tr><td>Lurkit</td><td class="n">No (per view)</td><td>n/a</td><td title="Paid Missions pay creators per view and hours watched; marketplace fee about 20%.">Pay per view, ~20% fee</td><td class="y">Lurkit does it</td><td data-sort="2" class="m">Keep</td><td title="Already set up for keys. A good add-on for paid reach, not an affiliate program.">Already ours; pay for views, not sales</td></tr>
+<tr><td>Keymailer</td><td class="n">Keys only</td><td>n/a</td><td>Free listing</td><td>n/a</td><td data-sort="2" class="m">Keep</td><td title="Xsolla's partner: Xsolla runs the revenue-share side.">Already ours; pairs with Xsolla</td></tr>
+<tr><td>creators.gg</td><td class="n">Keys only</td><td>n/a</td><td>Free listing</td><td>n/a</td><td data-sort="2" class="m">Keep</td><td>Already ours; key sign-ups</td></tr>
+<tr><td>Twitch Bounty Board</td><td class="n">Flat sponsorship</td><td>n/a</td><td>Per campaign</td><td class="y">Twitch does it</td><td data-sort="2" class="m">Keep</td><td title="Organization request went in 19 Nov.">Paid streams once Twitch approves us</td></tr>
+<tr><td>Steam</td><td class="n">No program</td><td>n/a</td><td>Free</td><td>n/a</td><td data-sort="6" class="n">No</td><td title="Steamworks UTM analytics shows visits and wishlists per link, but pays nobody.">UTM link tracking only</td></tr>
+</tbody></table>
+</div>
+
+<h2>What changes in the plan</h2>
+<div class="box">
+<ol>
+  <li><b>Xsolla instead of building our own.</b> We drop the creators page, creator stats page and tax-form work from the last plan; Xsolla gives creators sign-up, stats, payouts and tax forms.</li>
+  <li><b>Small backend job:</b> once a day, DreamCloud sends Xsolla the purchases our creator codes already tag, and cancels refunded ones. The code field and the 30-day support window stay as they are.</li>
+  <li><b>Recruit:</b> list a revenue-share campaign on Xsolla, keep keys flowing on Keymailer, Lurkit and creators.gg, invite Drake Lando, Jenny Penny and our 23-creator list.</li>
+  <li><b>Before any of that:</b> an agent opens an Xsolla Publisher Account and asks Xsolla in writing for (a) today's fee and (b) whether Steam, App Store and Google Play purchases can be reported through creator tags. Their contract goes to you before anything is signed.</li>
+</ol>
+</div>
+
+<h2>Needed from John</h2>
+<ul><li>OK for an agent to open the Xsolla account and get their terms?</li></ul>
+
+<p><small>Sources: xsolla.com/partnernetwork; developers.xsolla.com (creator overview, payment attribution, creator-tag how-to); Xsolla blog on Keymailer (Oct 2021) and press release (18 Aug 2026); docs.tebex.io (creator codes, fees); help.nexus.gg and Game Developer on Nexus; gamesight.io and docs.gamesight.io; Rewardful, FirstPromoter, Tolt and Capterra pricing pages; gamedeveloper.com on Lurkit Paid Missions; Steamworks UTM analytics docs; Humble Partner listings. Fees are partly from older or secondary sources; Xsolla's written reply settles the important ones.</small></p>
+</main>
+<script>/* table-rules: one-line compressed rows, no row separators, resizable + sortable columns, persisted in localStorage. */
+(() => {
+  const css = document.createElement("style");
+  css.textContent = `
+table[data-table-id]{border-collapse:collapse;table-layout:fixed;font-size:12.5px}
+table[data-table-id] th,table[data-table-id] td{padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;text-align:left}
+table[data-table-id] tbody tr{height:26px;border:0}
+table[data-table-id] tbody tr:hover{background:rgba(127,127,127,.14)}
+table[data-table-id] thead th{position:relative;cursor:pointer;user-select:none;border-bottom:1px solid rgba(127,127,127,.4)}
+table[data-table-id] th[data-nosort]{cursor:default}
+table[data-table-id] .tr-grip{position:absolute;top:0;right:0;width:7px;height:100%;cursor:col-resize}
+table[data-table-id] .tr-grip:hover{background:rgba(127,127,127,.35)}`;
+  document.head.appendChild(css);
+  const isNum = s => /^[^a-z\d]*-?\d[\d,]*(\.\d+)?[^a-z]*$/i.test(s);
+  const num = s => parseFloat(s.replace(/,/g, "").match(/-?\d+(\.\d+)?/)[0]);
+  const val = c => (c ? (c.dataset.sort ?? c.textContent.trim()) : "");
+  const cmp = (a, b) => {
+    if (isNum(a) && isNum(b)) return num(a) - num(b);
+    const dx = Date.parse(a), dy = Date.parse(b);
+    if (!isNaN(dx) && !isNaN(dy) && /\d{4}|[a-z]{3} \d/i.test(a)) return dx - dy;
+    return a.localeCompare(b, undefined, {numeric: true, sensitivity: "base"});
+  };
+  const load = id => { try { return JSON.parse(localStorage.getItem("table:" + id) || "{}"); } catch { return {}; } };
+  const save = (id, s) => { try { localStorage.setItem("table:" + id, JSON.stringify(s)); } catch {} };
+  function sortBody(t, s) {
+    if (!s.by) return;
+    const i = s.by.col, d = s.by.dir === "desc" ? -1 : 1, cur = [...t.tBodies[0].rows], rows = [...cur];
+    rows.sort((r1, r2) => {
+      const a = val(r1.cells[i]), b = val(r2.cells[i]);
+      if (!a || !b) return !a && !b ? 0 : !a ? 1 : -1;  // blanks last
+      return d * cmp(a, b);
+    });
+    if (rows.every((r, k) => r === cur[k])) return;  // already in order: no DOM change, no observer loop
+    t._trBusy = true; rows.forEach(r => t.tBodies[0].appendChild(r)); t._trBusy = false;
+  }
+  function mark(t, s) {
+    [...t.tHead.rows[0].cells].forEach((h, i) => {
+      h.querySelector(".tr-arr")?.remove();
+      if (s.by && s.by.col === i) h.insertAdjacentHTML("afterbegin", `<span class="tr-arr">${s.by.dir === "desc" ? "▼" : "▲"} </span>`);
+    });
+  }
+  function init(t) {
+    if (t._trBusy || !t.tHead || !t.tBodies[0] || !t.tHead.rows.length) return;
+    const id = t.dataset.tableId, ths = [...t.tHead.rows[0].cells];
+    const s = load(id);
+    if (t._trCols === ths.length && t.querySelector(".tr-grip")) {  // body re-rendered: reapply sort + titles
+      t.querySelectorAll("tbody td:not([title])").forEach(td => { td.title = td.textContent.trim(); });
+      sortBody(t, s); return;
+    }
+    s.w = s.w || [];
+    if (!s.w.length && ths.some(h => !h.getBoundingClientRect().width)) return;  // not laid out yet
+    t._trCols = ths.length;
+    ths.forEach((h, i) => { s.w[i] = s.w[i] || Math.max(50, Math.round(h.getBoundingClientRect().width)); });
+    const fit = () => { t.style.width = s.w.reduce((a, b) => a + b, 0) + "px"; };
+    ths.forEach((h, i) => {
+      h.style.width = s.w[i] + "px";
+      if (!h.hasAttribute("data-nosort")) h.addEventListener("click", () => {
+        s.by = s.by && s.by.col === i ? {col: i, dir: s.by.dir === "asc" ? "desc" : "asc"} : {col: i, dir: "asc"};
+        sortBody(t, s); mark(t, s); save(id, s);
+      });
+      const g = document.createElement("span"); g.className = "tr-grip";
+      g.onclick = e => e.stopPropagation();
+      g.onmousedown = e => {
+        e.preventDefault(); e.stopPropagation();
+        const x0 = e.clientX, w0 = h.getBoundingClientRect().width;
+        const mv = ev => { s.w[i] = Math.max(30, Math.round(w0 + ev.clientX - x0)); h.style.width = s.w[i] + "px"; fit(); };
+        const up = () => { document.removeEventListener("mousemove", mv); document.removeEventListener("mouseup", up); save(id, s); };
+        document.addEventListener("mousemove", mv); document.addEventListener("mouseup", up);
+      };
+      h.appendChild(g);
+    });
+    fit();
+    t.querySelectorAll("tbody td").forEach(td => { if (!td.title) td.title = td.textContent.trim(); });
+    sortBody(t, s); mark(t, s);
+  }
+  const run = () => document.querySelectorAll("table[data-table-id]").forEach(init);
+  new MutationObserver(() => requestAnimationFrame(run)).observe(document.documentElement, {childList: true, subtree: true});
+  document.addEventListener("DOMContentLoaded", run); run();
+})();
+</script>
+</body>
+</html>
